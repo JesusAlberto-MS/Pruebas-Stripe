@@ -60,6 +60,12 @@ config :logger, :default_formatter,
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
+# Configure Stripe
+config :stripity_stripe, api_key: System.get_env("STRIPE_SECRET_KEY")
+
+# Configuracion de Stripity Stripe
+config :stripity_stripe, api_key: System.get_env("STRIPE_SECRET")
+
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
 import_config "#{config_env()}.exs"

@@ -12,6 +12,7 @@ defmodule PruebaStripe.Application do
       PruebaStripe.Repo,
       {DNSCluster, query: Application.get_env(:prueba_stripe, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: PruebaStripe.PubSub},
+      PruebaStripeWeb.PaymentLinkStore,
       # Start a worker by calling: PruebaStripe.Worker.start_link(arg)
       # {PruebaStripe.Worker, arg},
       # Start to serve requests, typically the last entry

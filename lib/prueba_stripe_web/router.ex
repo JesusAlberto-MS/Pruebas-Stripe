@@ -18,6 +18,7 @@ defmodule PruebaStripeWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    live "/prueba/payment_links", PaymentLinkLive
   end
 
   # Other scopes may use custom stacks.

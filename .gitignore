@@ -35,3 +35,5 @@ prueba_stripe-*.tar
 npm-debug.log
 /assets/node_modules/
 
+.env
+.envrc

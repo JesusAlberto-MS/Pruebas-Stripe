@@ -23,6 +23,8 @@ end
 config :prueba_stripe, PruebaStripeWeb.Endpoint,
   http: [port: String.to_integer(System.get_env("PORT", "4000"))]
 
+config :prueba_stripe, stripe_webhook_secret: System.get_env("STRIPE_WEBHOOK_SECRET")
+
 if config_env() == :prod do
   database_url =
     System.get_env("DATABASE_URL") ||

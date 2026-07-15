@@ -43,6 +43,11 @@ defmodule PruebaStripeWeb.Endpoint do
   plug Plug.RequestId
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
 
+  plug Stripe.WebhookPlug,
+    at: "/webhook/stripe",
+    handler: PruebaStripeWeb.StripeHandler,
+    secret: {Application, :get_env, [:prueba_stripe, :stripe_webhook_secret]}
+
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],
     pass: ["*/*"],
